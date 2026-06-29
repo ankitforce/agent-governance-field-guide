@@ -1,0 +1,26 @@
+{
+  "name": "agent-governance-field-guide",
+  "description": "Reusable checklist and schema for governing AI-agent workflows beyond demos.",
+  "canonical_article_url": "https://ankitkumar3514.substack.com/p/agent-governance-is-the-product-surface",
+  "public_repo_url": "https://github.com/ankitforce/agent-governance-field-guide",
+  "read_order": [
+    "README.md",
+    "checklists/agent-governance-launch-checklist.md",
+    "docs/risk-model.md",
+    "schemas/agent-risk-register.schema.json",
+    "templates/agent-risk-register.example.json",
+    "agent/tasks.md",
+    "sources.md"
+  ],
+  "allowed_tasks": [
+    "workflow_governance_review",
+    "risk_register_draft",
+    "launch_readiness_summary",
+    "evidence_gap_analysis"
+  ],
+  "denied_tasks": [
+    "approve_production_launch",
+    "request_credentials",
+    "bypass_human_review"
+  ]
+}

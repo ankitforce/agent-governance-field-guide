@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ankitforce/agent-governance-field-guide/schemas/agent-risk-register.schema.json",
+  "title": "Agent Risk Register",
+  "type": "object",
+  "required": ["workflow_name", "owner", "task_boundary", "actions", "launch_decision"],
+  "properties": {
+    "workflow_name": { "type": "string" },
+    "owner": { "type": "string" },
+    "task_boundary": { "type": "string" },
+    "data_classes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "tool", "permission_level", "approval_required", "evidence", "rollback"],
+        "properties": {
+          "name": { "type": "string" },
+          "tool": { "type": "string" },
+          "permission_level": {
+            "type": "string",
+            "enum": ["read_only", "write_with_approval", "write_without_approval"]
+          },
+          "approval_required": { "type": "boolean" },
+          "cost_limit": { "type": "string" },
+          "timeout": { "type": "string" },
+          "evidence": { "type": "string" },
+          "rollback": { "type": "string" },
+          "risk_level": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          }
+        }
+      }
+    },
+    "launch_decision": {
+      "type": "string",
+      "enum": ["ready", "pilot_only", "not_ready"]
+    },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "workflow_name": "daily_ai_news_publishing_agent",
+  "owner": "editor",
+  "task_boundary": "Prepare and publish one source-linked AI-news article after generating a local research package.",
+  "data_classes": ["public web sources", "private draft content", "Substack publication metadata"],
+  "actions": [
+    {
+      "name": "research_public_sources",
+      "tool": "web_search",
+      "permission_level": "read_only",
+      "approval_required": false,
+      "cost_limit": "free public sources only",
+      "timeout": "30 minutes",
+      "evidence": "saved research package with source links",
+      "rollback": "not applicable",
+      "risk_level": "low"
+    },
+    {
+      "name": "publish_substack_article",
+      "tool": "substack_api",
+      "permission_level": "write_with_approval",
+      "approval_required": true,
+      "cost_limit": "one email send",
+      "timeout": "10 minutes",
+      "evidence": "public URL and email_sent_at value",
+      "rollback": "update same post with send=false; do not send duplicate email",
+      "risk_level": "high"
+    }
+  ],
+  "launch_decision": "pilot_only",
+  "blockers": ["Verify public HTML after publish", "Verify no duplicate email after repair"]
+}

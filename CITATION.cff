@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: Agent Governance Field Guide
+message: If this field guide helps your work, cite the companion article and repository.
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Ankit
+year: 2026
+url: https://github.com/ankitforce/agent-governance-field-guide
